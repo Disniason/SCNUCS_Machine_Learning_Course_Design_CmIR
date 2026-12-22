@@ -1,0 +1,75 @@
+{
+  "run_dir": "runs/CMU_MOSEI_20261127-224300",
+  "checkpoint_dir": "runs/CMU_MOSEI_20261127-224300/checkpoints",
+  "log_dir": "runs/CMU_MOSEI_20261127-224300/logs",
+  "hyperparameters": {
+    "data": {
+      "name": "CMU_MOSEI",
+      "batch_size": 64,
+      "num_workers": 0,
+      "seed": 42,
+      "limit": null,
+      "force_prepare": false,
+      "kwargs": {}
+    },
+    "model": {
+      "name": "cmir",
+      "inv_dim": 150,
+      "spu_dim": null,
+      "hidden_dim": [
+        256
+      ],
+      "dropout": 0.1
+    },
+    "loss": {
+      "name": "cmir",
+      "task_loss": null,
+      "lambda_inv": 0.1,
+      "lambda_dec": 0.001,
+      "lambda_rec": 0.05,
+      "num_envs": 4,
+      "noise_intensity": 0.1,
+      "mi_alpha": 1.0
+    },
+    "optim": {
+      "epochs": 512,
+      "optimizer": "adamw",
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "scheduler": null,
+      "grad_clip": 1.0,
+      "patience": null,
+      "device": "cuda:0",
+      "monitors": null
+    },
+    "run": {
+      "output_dir": "runs",
+      "run_name": null,
+      "checkpoint_dir": null,
+      "log_dir": null,
+      "eval_test_each_epoch": true,
+      "log_per_sample": true,
+      "log_per_batch": true,
+      "log_every": 0
+    }
+  },
+  "dataset": {
+    "name": "CMU-MOSEI",
+    "modality_dims": {
+      "text": 300,
+      "audio": 74,
+      "visual": 713
+    },
+    "task_type": "regression",
+    "num_classes": 1,
+    "label_range": [
+      -3.0,
+      3.0
+    ]
+  },
+  "model_info": {
+    "class": "CmIR",
+    "parameters": 1138628,
+    "extra": "modalities=['text', 'audio', 'visual'], inv_dim=150, spu_dim=150, output_dim=1, task_type=regression"
+  }
+}
